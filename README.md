@@ -1,6 +1,6 @@
 # Algorithms and Complexity: University Projects
 
-A professional collection of university coursework implementations focusing on algorithmic efficiency, complexity analysis, and advanced data structures. This repository serves as a unified workspace for multiple distinct, high-performance applications written in modern **C++17**, evaluating fundamental computer science problems across sorting and graph theory domains.
+A small collection of university coursework implementations focusing on algorithmic efficiency, complexity analysis, and advanced data structures. This repository serves as a unified workspace for multiple distinct, high-performance applications written in modern **C++17**, evaluating fundamental computer science problems across sorting and graph theory domains.
 
 ---
 
@@ -17,7 +17,7 @@ This repository acts as a centralized suite containing two standalone C++ projec
 ## Project 1: Sorting Algorithms Performance Benchmark (P1)
 
 ### Description
-Project 1 is a comprehensive sorting utility designed to analyze the empirical execution time of classic sorting algorithms. Sorting performance varies heavily depending on the size and initial sorted state of an array. To test this, P1 offers options to automatically generate random, sorted, reverse-sorted, or partially sorted arrays, or to read customized data from physical files. It measures performance with microsecond-level precision using C++ high-resolution timers.
+Project 1 is a comprehensive sorting utility designed to analyze the execution time of classic sorting algorithms. Sorting performance varies heavily depending on the size and initial sorted state of an array. To test this, P1 offers options to automatically generate random, sorted, reverse-sorted, or partially sorted arrays, or to read customized data from physical files. It measures performance with microsecond-level precision using C++ high-resolution timers.
 
 ### Implemented Sorting Algorithms
 *   **Insertion Sort**: An $O(n^2)$ comparison sorting algorithm, serving as an empirical baseline for small and mostly-sorted arrays.
@@ -26,7 +26,7 @@ Project 1 is a comprehensive sorting utility designed to analyze the empirical e
     *   **Hibbard's Gap Sequence** ($2^k - 1$)
     *   **Sedgewick's Gap Sequence** (interleaved formulas matching $9 \cdot 4^i - 9 \cdot 2^i + 1$ and $4^i - 3 \cdot 2^i + 1$)
 *   **Quick Sort**: A highly efficient divide-and-conquer sorting algorithm. To analyze optimization strategies, P1 implements four pivot selection methods:
-    1.  **Left-most element** (vulnerable to sorted inputs)
+    1.  **Left-most element**
     2.  **Right-most element**
     3.  **Middle element**
     4.  **Randomly chosen element** (resilient against sorted inputs)
@@ -64,10 +64,6 @@ For manual array parsing, P1 reads plain text files formatted as follows:
 To build and execute Project 1, run the following commands in your shell:
 
 #### Linux
-```bash
-# Navigate to Project 1 directory
-cd P1
-
 # Create and enter the build directory
 mkdir -p build && cd build
 
@@ -79,11 +75,8 @@ cmake --build .
 ./P1
 ```
 
-#### Windows (Command Prompt / PowerShell)
+#### Windows
 ```cmd
-:: Navigate to Project 1 directory
-cd P1
-
 :: Create and enter build folder
 mkdir build
 cd build
@@ -109,7 +102,7 @@ Project 2 is an advanced benchmarking platform dedicated to assessing the effici
     *   **Kruskal's Algorithm**: Leverages a highly optimized **Disjoint Set Union (DSU)** structure with path compression and rank-based union to achieve nearly $O(E \log V)$ performance.
 2.  **Single Source Shortest Path (SSSP)** (Directed Graphs)
     *   **Dijkstra's Algorithm**: Solves shortest paths on non-negative edge weight graphs.
-    *   **Bellman-Ford Algorithm**: Solves shortest paths on graphs with arbitrary weights, including robust detection of negative-weight cycles.
+    *   **Bellman-Ford Algorithm**: Solves shortest paths on graphs with arbitrary weights, including detection of negative-weight cycles.
 3.  **Maximum Flow (Max Flow)** (Directed Capacity Networks)
     *   **Ford-Fulkerson Algorithm**:
         *   **Edmonds-Karp variant**: Utilizes Breadth-First Search (BFS) for locating augmenting paths, guaranteeing termination in $O(V E^2)$ time.
@@ -168,10 +161,6 @@ Graph files contain edge definitions and starting parameters. The required forma
 ### Compilation and Run Instructions
 
 #### Linux
-```bash
-# Navigate to Project 2 directory
-cd P2
-
 # Create and enter the build directory
 mkdir -p build && cd build
 
@@ -183,11 +172,8 @@ cmake --build .
 ./P2
 ```
 
-#### Windows (Command Prompt / PowerShell)
+#### Windows
 ```cmd
-:: Navigate to Project 2 directory
-cd P2
-
 :: Create and enter build folder
 mkdir build
 cd build
@@ -205,4 +191,6 @@ cmake --build . --config Release
 ## Technical Performance Notes
 *   **Time Resolution**: Both projects leverage `<chrono>`'s high-resolution clock, which maps to hardware counters providing sub-microsecond timing accuracy.
 *   **Memory Efficiency**: Graph matrices utilize 2D dynamic pointers (`int**`), allocated and deallocated sequentially to ensure zero memory leaks. Adjacency lists leverage efficient contiguous elements in `std::vector` pairings to maximize CPU cache locality during algorithm traversals.
-*   **Stack Bounds**: The recursive implementations (such as DFS and randomized Quick Sort) require a deep stack when handling large arrays or very large vertices. It is highly recommended to compile with the provided CMake scripts, which automatically expand the stack to 16 MB.
+* **Stack Bounds**: The recursive implementations (such as DFS and randomized Quick Sort) require a deep stack when handling large arrays or very large vertices. 
+    * **On Windows**: The provided CMake configuration automatically explicitly expands the linker stack reserve to 16 MB.
+    * **On Linux**: The stack size is OS-managed. It is highly recommended to manually increase the stack limit before execution using the terminal command: `ulimit -s 16384`.
